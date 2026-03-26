@@ -307,35 +307,28 @@ resource "yandex_compute_instance" "vm" {
   }
 
 metadata = {
-  ssh-keys = "debian:${file("~/.ssh/terraform_key.pub")}"
+  ssh-keys = "debian:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC6KVPDssx/GHgP39LgnyZBpBYeZoMPW6LTWNNv7bshxYgXenBGROZGKqU16dildoEyNfBPDoZzhsDhizNeW2pSsPQJMQE9b8CG1IHn+pvt4lJg0exVKPuRMauUB0HptZeo7FuipZSe/ruQRAcUHbUHTahd6hc1Hy7Kn7hwzKkAAx11GaMugrHBk8f/IuPo0GlRMfpvcq4fduocn4NMnOyge9LHDdjgfgAPUmXQO/IC0oOxfoer+sE8FqbscbeJks/Q5OCIKvtNDIoQFblGz48S+vcAEqrG6C794iv3DbbatXGx00jb8GXOOO0DRYFRJyOMJvGkax1Zzrp9HS+leT17"
   user-data = <<-EOF
     #cloud-config
     users:
-      # Рут — только по ключу, без пароля
       - name: root
         sudo: 'ALL=(ALL) NOPASSWD:ALL'
         ssh_authorized_keys:
-          - ${file("~/.ssh/terraform_key.pub")}
-      # Юзер1 — вход по ключу и по паролю
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC6KVPDssx/GHgP39LgnyZBpBYeZoMPW6LTWNNv7bshxYgXenBGROZGKqU16dildoEyNfBPDoZzhsDhizNeW2pSsPQJMQE9b8CG1IHn+pvt4lJg0exVKPuRMauUB0HptZeo7FuipZSe/ruQRAcUHbUHTahd6hc1Hy7Kn7hwzKkAAx11GaMugrHBk8f/IuPo0GlRMfpvcq4fduocn4NMnOyge9LHDdjgfgAPUmXQO/IC0oOxfoer+sE8FqbscbeJks/Q5OCIKvtNDIoQFblGz48S+vcAEqrG6C794iv3DbbatXGx00jb8GXOOO0DRYFRJyOMJvGkax1Zzrp9HS+leT17
       - name: user1
         shell: /bin/bash
         sudo: 'ALL=(ALL) NOPASSWD:ALL'
-        # Разблокировать пароль (по умолчанию заблокирован)
         lock_passwd: false
-        # Хешированный пароль (генерируется openssl passwd -6 12345 )
         passwd: "$6$D1z8VwvR6i4X8qCh$.rJqk65wenwwuUEYcKK0j0/ZgQUsCsLB19yWXc/aOCcVbiPq8X8qjuHmFi4TgnprPDnwvWqEEp7TMbwYmeXA60"
         ssh_authorized_keys:
-          - ${file("~/.ssh/terraform_key.pub")}
-      # Юзер2 — вход по ключу и по паролю
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC6KVPDssx/GHgP39LgnyZBpBYeZoMPW6LTWNNv7bshxYgXenBGROZGKqU16dildoEyNfBPDoZzhsDhizNeW2pSsPQJMQE9b8CG1IHn+pvt4lJg0exVKPuRMauUB0HptZeo7FuipZSe/ruQRAcUHbUHTahd6hc1Hy7Kn7hwzKkAAx11GaMugrHBk8f/IuPo0GlRMfpvcq4fduocn4NMnOyge9LHDdjgfgAPUmXQO/IC0oOxfoer+sE8FqbscbeJks/Q5OCIKvtNDIoQFblGz48S+vcAEqrG6C794iv3DbbatXGx00jb8GXOOO0DRYFRJyOMJvGkax1Zzrp9HS+leT17
       - name: user2
         shell: /bin/bash
         sudo: 'ALL=(ALL) NOPASSWD:ALL'
-        # Разблокировать пароль (по умолчанию заблокирован)
         lock_passwd: false
-        # Хешированный пароль (генерируется через mkpasswd)
         passwd: "$6$D1z8VwvR6i4X8qCh$.rJqk65wenwwuUEYcKK0j0/ZgQUsCsLB19yWXc/aOCcVbiPq8X8qjuHmFi4TgnprPDnwvWqEEp7TMbwYmeXA60"
         ssh_authorized_keys:
-          - ${file("~/.ssh/terraform_key.pub")}
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC6KVPDssx/GHgP39LgnyZBpBYeZoMPW6LTWNNv7bshxYgXenBGROZGKqU16dildoEyNfBPDoZzhsDhizNeW2pSsPQJMQE9b8CG1IHn+pvt4lJg0exVKPuRMauUB0HptZeo7FuipZSe/ruQRAcUHbUHTahd6hc1Hy7Kn7hwzKkAAx11GaMugrHBk8f/IuPo0GlRMfpvcq4fduocn4NMnOyge9LHDdjgfgAPUmXQO/IC0oOxfoer+sE8FqbscbeJks/Q5OCIKvtNDIoQFblGz48S+vcAEqrG6C794iv3DbbatXGx00jb8GXOOO0DRYFRJyOMJvGkax1Zzrp9HS+leT17
     # Пароль не просрочен — не просит сменить при первом входе
     chpasswd:
       expire: false
